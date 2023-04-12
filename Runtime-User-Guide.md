@@ -37,9 +37,9 @@ While support for D3D9 is included in Remix out of the box, games that use other
 
 # RTX Remix Runtime Settings
 
-RTX Remix comes with a runtime overlay menu containing detailed settings for all the major functions: Rendering, Asset Replacement, and Capture. You can access this menu by pressing Alt-X once in game (this hotkey can also be customized using the rtx.conf config file).
+RTX Remix comes with a runtime overlay menu containing detailed settings for all the major functions: Rendering, Asset Replacement, and Capture. You can access this menu by pressing `Alt-X` once in game (this hotkey can also be customized using the `rtx.conf` config file).
 
-When pressing Alt-X, you will first be taken to the User Graphics Settings menu. This menu has various high-level settings intended for end users of RTX Remix mods to quickly customize their experience. There are three tabs: General, Rendering and Content. All the settings are described with a tooltip when you hover over them.
+When pressing `Alt-X`, you will first be taken to the User Graphics Settings menu. This menu has various high-level settings intended for end users of RTX Remix mods to quickly customize their experience. There are three tabs: General, Rendering and Content. All the settings are described with a tooltip when you hover over them.
 
 The General settings deal mostly with performance and include various upscaling and latency reduction options.
 
@@ -49,11 +49,11 @@ The Content settings allow you to turn off and on each of the three types of rep
 
 At the bottom of the User Graphics Settings menu, you should see a button for Developer Settings Menu. This will take you to a deeper and more detailed RTX Remix Developer Menu. It contains three main tabs. The Rendering tab is intended mostly for mod authors and runtime developers who need the ultimate control of renderer internals to achieve compatibility or the intended look for a mod or game. The Game Setup tab contains the key capture and tagging workflow that will be needed to make a game moddable and compatible with RTX Remix (described in more detail here ) . The Enhancements tab allows for toggling various types of replacements on and off, as well as highlighting unreplaced assets, all useful for testing and validating mod content.
 
-> Tip: there is a checkbox at the top of the Developer Settings Menu that says "Always Developer Menu." Turning this checkbox on (and saving settings) will take you directly to the Developer menu when pressing Alt-X, saving you a click!
+> Tip: there is a checkbox at the top of the Developer Settings Menu that says "Always Developer Menu." Turning this checkbox on (and saving settings) will take you directly to the Developer menu when pressing `Alt-X`, saving you a click!
 
 The Rendering tab in the Developer Settings Menu allows you to customize the Remix Path Tracing renderer. You can change options for upscaling, path tracing and lighting. Every option here has a corresponding setting in the rtx.conf file. You can view detailed documentation on all these options in the section on config files below.
 
-Any settings you change in the menus can be saved as new defaults. They will be stored in a file named rtx.conf placed next to the .trex/ runtime folder. This file will be created if it does not already exist. The next time you start the game with RTX Remix, settings will be read from this file, and applied automatically.
+Any settings you change in the menus can be saved as new defaults. They will be stored in a file named `rtx.conf` placed next to the `.trex/` runtime folder. This file will be created if it does not already exist. The next time you start the game with RTX Remix, settings will be read from this file, and applied automatically.
 
 ## Rendering
 
