@@ -20,5 +20,5 @@ This is a high-level view into the development pipeline of the RTX Remix team. T
 - **Advanced sky support:** Looking at adding HDR sky support and volumetric improvements like finite atmospheric height to better support an infinite sky. Also mulling on the slightly harder topic of importance sampled sky lighting.
 - **Advanced mod stacking support:** Multiple mod loading, enable-disable, application order and Runtime UI support to configure it all.
 - **Skinned mesh replacement support:** Skinning currently works for rendering only, but we can’t replace skinned objects yet. Support for Fixed Function GPU skinning is a more tractable problem and will need export of bones / transforms on capture. Support for CPU or shader-based transforms is trickier and requires investigation.
-- **Subsurface scattering:** In research. Focusing on foliage use cases (“thin-opaque) initially.
+- **Subsurface scattering:** In research. Focusing on foliage use cases (“thin-opaque") initially.
 - **Improved coverage of the fixed-function material in raytracing:** Improve visual compatibility with rasterized materials.
