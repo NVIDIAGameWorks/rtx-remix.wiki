@@ -11,7 +11,7 @@ rtx_remix/
     \--- ...
 ```
 
-To prep the game, simply copy the contents of the rtx_remix directory into the game’s directory, right next to the main executable of the game. You should end up with the d3d9.dll, d3d8.dll and .trex/ folder sitting right next to the main game executable.
+To prep the game, simply copy the contents of the rtx_remix directory into the game’s directory, right next to the main executable of the game. You should end up with the d3d9.dll and .trex/ folder sitting right next to the main game executable.
 
 Once RTX Remix files are in place, you can start the game normally. You can verify RTX Remix is working by checking for the splash message at the top of the screen when the game starts. It should say: “Welcome to NVIDIA Remix… ” and provide hotkey information to access the Remix menus.
 
