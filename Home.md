@@ -4,7 +4,7 @@
 
 # Important Links
 
-* [Download](.)
+* [Download](https://github.com/NVIDIAGameWorks/rtx-remix/releases)
 * [Runtime User Guide](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Runtime-User-Guide)
 * [Development Roadmap](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Roadmap)
 
