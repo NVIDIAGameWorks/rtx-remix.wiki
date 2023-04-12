@@ -1,11 +1,10 @@
 # Adding RTX Remix to a game
 
-When you download the RTX Remix runtime, you should get a zip file with the necessary components to inject RTX Remix into a supported game. Unzipping the file, you should see a folder structure like the following:
+When you download the RTX Remix runtime, you should get a zip file with the necessary components to prep a supported game for RTX Remix. Unzipping the file, you should see a folder structure like the following:
 
 ```
 rtx_remix/
 |--- d3d9.dll        <-- Bridge interposer
-|--- d3d8.dll        <-- 8 to 9 converter (optional)
 \--- .trex/
     |--- NvRemixBridge.exe
     |--- d3d9.dll    <-- Remix renderer
