@@ -1,4 +1,4 @@
-# COMPATIBILITY OVERVIEW
+# Compatibility Overview
 
 RTX Remix is primarily targeting DirectX 8 and 9 games with a fixed function pipeline for compatibility. Injecting the Remix runtime into other content is unlikely to work. It is important to state that even amongst DX8/9 games with fixed function pipelines, there is diversity in how they utilize certain shader techniques or handle rendering. As a result, there are crashes and unexpected rendering scenarios that require improvements to the RTX Remix runtime for content to work perfectly.
 
@@ -10,7 +10,7 @@ Some of those solutions will be code contributions submitted by you, the talente
 
 RTX Remix is a first of its kind modding platform for reimagining a diverse set of classic games with the same workflow, but it's going to take some investigation and work to achieve that broad compatibility. We look forward to getting there in collaboration with you. For more details on compatibility, please read below.
 
-# WHY FIXED FUNCTION PIPELINES?
+# Why Fixed Function Pipelines?
 
 Remix functions by intercepting the data the game sends to the GPU, recreating the game's scene based on that data, and then path tracing that recreated scene.  With a fixed function graphics pipeline, the game is just sending textures and meshes to the GPU, using standardized data formats. It's reasonable (though not easy) to recreate a scene from this standardized data.
 
@@ -20,7 +20,7 @@ The transition from 100% fixed function to 100% shader was gradual - most early 
 
 We have some experimental code to handle very simple vertex shaders, which will enable some objects which would otherwise fail.  Currently, though, this is very limited.  See the ‘Vertex Shader Capture’ option in ‘Game Setup -> Parameters’.
 
-# DIRECTX VERSIONS
+# DirectX Versions
 
 Remix functions as a DirectX 9 replacer, and by itself cannot interact with OpenGL or DirectX 7, 8, etc.
 
@@ -28,11 +28,15 @@ However, there exists various wrapper libraries which can translate from early O
 
 We are not currently aware of any wrapper libraries for DirectX 7 to fixed function DirectX 9, but in theory such a wrapper is reasonable to create.
 
-# DEFINING COMPATIBILITY
+# Defining Compatibility
 
 Games are 'compatible' if the majority of their draw calls can be intercepted by Remix.  That doesn't mean there won't currently be crashes or other bugs that prevent a specific game from launching.  If the game crashes, but the content is compatible, then fixing the crash means the game can be remastered. If the game's content isn't compatible, then fixing the crash won't really achieve anything.
 
 This also doesn't mean that everything in the game will be Remix compatible - often specific effects will either need to be replaced using the existing replacements flow, or will need some kind of custom support added to the runtime (like terrain).
+
+# Rules of Thumb
+
+The following quick checks can help you quickly narrow down on how likely a game is to be compatible, even before you try to run RTX Remix.
 
 ## Publish Date
 
@@ -55,7 +59,7 @@ DXVK_LOG_LEVEL=debug
 
 If that dumps out a few shaders, then the content may mostly be Remix compatible.  If it dumps out a lot of shaders, then the game probably won't be workable.
 
-# TESTING WITH THE RTX REMIX RUNTIME
+# Testing with the RTX Remix Runtime
 
 You can just install the runtime (follow the instructions [here](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/runtime-user-guide)) and see what happens.  If you don't get the Remix popup on the top left corner when you launch, then the game probably didn't load Remix's d3d9.dll.  It may need to go to a different location, or the game may not be using DirectX 9.
 
@@ -65,31 +69,10 @@ Note that games can display the Remix UI while rendering entirely using the rast
 
 If you get a crash while trying to do that, well, see the crashes section below.
 
-# WHY ARE SHADERS HARD TO PATH TRACE?
+# So Is My Game Content Being Processed by Remix?
 
-(Note: this is simplified and meant for someone with no knowledge of computer graphics)
+Here is an alternate, more definitive way to check if Remix is processing the some steps to check:
 
-**What is a fixed function pipeline?** Imagine you're making a little shoebox diorama, and you want the background to look like a brick wall.  So you print out a picture of a brick wall and glue it on the back of the shoebox.  Simple, easy, works great.  This is basically what fixed function does - surface + texture, slap it on screen, done.
-
-**What is a shader?** What if you want to make it fancier? What if you wanted more artistic freedom to change the back of your box?  Well, you could slap a tablet back there, and just display whatever you want on the screen.  You could even write a little program that detects where someone is looking at the box from, and changes what is on the tablet's screen based on the viewing angle.  This is basically what shaders do - they get passed a bunch of arbitrary data from the app, are told the camera position, and are asked what color a tiny piece of an object is supposed to be.
-
-Until the pixel shader runs for that tiny piece of that object, for that specific camera position, that object doesn't actually have a color assigned to it.  The shader has to compute what color it should be.  It also doesn't actually output the raw color - it includes lighting and whatever else the game is doing.
-
-That just describes pixel shaders though.  Vertex shaders let that tablet change shape however it wants... and I think the metaphor starts to fall apart at this point.
-
-**So why are shaders a problem?** First off, shaders don't require a standardized description of the scene (positions of surfaces, cameras, lights, etc).  Remix needs that information to reconstruct the scene for path tracing, and there's no standard way to extract that information that works across every game.
-
-It can be done on a per game basis, but it's a decent chunk of work for each game.
-
-Secondly, we need to know the color (and other material properties) of every surface - without any lighting or shading interfering.  With pixel shaders, there's no straightforward way to get that - even if we could run the shader for every surface, it wouldn't be outputting the raw color data we need.  This may be solvable with automatic shader processing, or letting modders write new ray-hit shaders to replace the functionality of the game's pixel shaders, but we'll need to do more experimentation to know what approach will actually work.
-
-Thirdly, there are the vertex shaders - but fortunately, we've already got an experimental solution that handles most vertex shaders.
-
-Once Remix is more stable and fleshed out, it may be possible to remaster shader based games.  I've seen the modding community succeed at equally complicated projects, so I'm not going to rule that out.  But I don't think it's worth even starting those projects yet - we should focus on the games that are actually a good fit first, build out and stabilize the tech for those, and get some remasters out the door.
-
-# IS MY GAME CONTENT BEING PROCESSED BY REMIX?
-
-Here are some steps to check:
 1. Open the developer menu
 1. Click Enable Debug View
 1. Change the dropdown below it to Geometry Hash
@@ -113,7 +96,29 @@ Remix still can't actually replace an animated mesh, but that's relatively strai
 
 We have ideas to also enable CPU skinned meshes... but that's going to be a big experiment.  It is a more speculative feature, and we will be investigating it sometime in the future.
 
-# FUTURE PLANS
+# Why are Shaders Hard to Path Trace?
+
+(Note: this is simplified and meant for someone with no knowledge of computer graphics)
+
+**What is a fixed function pipeline?** Imagine you're making a little shoebox diorama, and you want the background to look like a brick wall.  So you print out a picture of a brick wall and glue it on the back of the shoebox.  Simple, easy, works great.  This is basically what fixed function does - surface + texture, slap it on screen, done.
+
+**What is a shader?** What if you want to make it fancier? What if you wanted more artistic freedom to change the back of your box?  Well, you could slap a tablet back there, and just display whatever you want on the screen.  You could even write a little program that detects where someone is looking at the box from, and changes what is on the tablet's screen based on the viewing angle.  This is basically what shaders do - they get passed a bunch of arbitrary data from the app, are told the camera position, and are asked what color a tiny piece of an object is supposed to be.
+
+Until the pixel shader runs for that tiny piece of that object, for that specific camera position, that object doesn't actually have a color assigned to it.  The shader has to compute what color it should be.  It also doesn't actually output the raw color - it includes lighting and whatever else the game is doing.
+
+That just describes pixel shaders though.  Vertex shaders let that tablet change shape however it wants... and I think the metaphor starts to fall apart at this point.
+
+**So why are shaders a problem?** First off, shaders don't require a standardized description of the scene (positions of surfaces, cameras, lights, etc).  Remix needs that information to reconstruct the scene for path tracing, and there's no standard way to extract that information that works across every game.
+
+It can be done on a per game basis, but it's a decent chunk of work for each game.
+
+Secondly, we need to know the color (and other material properties) of every surface - without any lighting or shading interfering.  With pixel shaders, there's no straightforward way to get that - even if we could run the shader for every surface, it wouldn't be outputting the raw color data we need.  This may be solvable with automatic shader processing, or letting modders write new ray-hit shaders to replace the functionality of the game's pixel shaders, but we'll need to do more experimentation to know what approach will actually work.
+
+Thirdly, there are the vertex shaders - but fortunately, we've already got an experimental solution that handles most vertex shaders.
+
+Once Remix is more stable and fleshed out, it may be possible to remaster shader based games.  I've seen the modding community succeed at equally complicated projects, so I'm not going to rule that out.  But I don't think it's worth even starting those projects yet - we should focus on the games that are actually a good fit first, build out and stabilize the tech for those, and get some remasters out the door.
+
+# Future Plans
 
 Disclaimer: this is all theoretical and doesn't guarantee we'll actually be able to get any of this working. Check the [roadmap](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Roadmap) for some more details.
 
