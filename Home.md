@@ -5,6 +5,7 @@
 # Important Links
 
 * [Download](https://github.com/NVIDIAGameWorks/rtx-remix/releases)
+* [Compatibility!](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Compatibility)
 * [Runtime User Guide](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Runtime-User-Guide)
 * [Development Roadmap](https://github.com/NVIDIAGameWorks/rtx-remix/wiki/Roadmap)
 
