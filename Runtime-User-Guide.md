@@ -57,7 +57,7 @@ Any settings you change in the menus can be saved as new defaults. They will be 
 
 ## Rendering
 
-Here is an overview of the setting groups in the Rendering tab. For more detailed information on each parameter individually, see the dxvk.conf/rtx.conf options section further below:
+Here is an overview of the setting groups in the Rendering tab. For more detailed information on each parameter individually, see the [dxvk.conf/rtx.conf options documentation](https://github.com/NVIDIAGameWorks/dxvk-remix/blob/main/RtxOptions.md):
 
 - General – similar settings to the User Graphics Settings / General menu.
 - Pathtracing – allows you to tweak the behavior of the Path Tracer in both subtle and profound ways. The technical details go deep into Ray Tracing theory – you can find a detailed documentation of all the options here.  
@@ -76,7 +76,7 @@ Here is an overview of the setting groups in the Rendering tab. For more detaile
 
 The Game Setup tab in Developer Settings Menu is where you adapt Remix to a particular game by helping it recognize things like UI textures, decals, particles, sky, terrain and water. Most of this work is done by tagging special textures as different types, so that Remix will know how to render them, and won’t confuse them with the main game world object textures.
 
-Here is an overview of the setting groups in the Game Setup tab. For more detailed information on each parameter individually, see the dxvk.conf/rtx.conf options section further below:
+Here is an overview of the setting groups in the Game Setup tab. For more detailed information on each parameter individually, you should check for tooltips on mouse-hover, or see the [dxvk.conf/rtx.conf options documentation](https://github.com/NVIDIAGameWorks/dxvk-remix/blob/main/RtxOptions.md):
 
 - Step 1: UI Textures – allows you to tag all textures known to be part of the UI. This will enable Remix to skip them when Path Tracing and render a complete UI view on top.
 - Step 1.2: Worldspace UI Textures – like Step 1, this section allows you to tag UI textures, but this time for world-space rendering (as opposed to screen-space) – think user interface elements that exist in the 3D game world with the characters, not as a flat overlay on the screen.
