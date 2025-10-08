@@ -1,3 +1,9 @@
+This page is outdated and will be removed. Find the latest docs here:
+
+https://docs.omniverse.nvidia.com/kit/docs/rtx_remix/latest/docs/introduction/intro-overview.html
+https://docs.omniverse.nvidia.com/kit/docs/rtx_remix/latest/docs/installation/install-runtime.html
+https://docs.omniverse.nvidia.com/kit/docs/rtx_remix/latest/docs/gettingstarted/learning-runtimesetup.html
+
 # Adding RTX Remix to a game
 
 When you download the RTX Remix runtime, you should get a zip file with the necessary components to prep a supported game for RTX Remix. Unzipping the file, you should see a folder structure like the following:
